@@ -6,7 +6,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <style>
+<<<<<<< HEAD
 
+=======
+/* ===== RESET ===== */
+>>>>>>> ad882af29aafff4adb9974575813ea7e6f8415c7
 *{
     margin:0;
     padding:0;
@@ -14,7 +18,11 @@
     font-family:"Segoe UI", Arial, sans-serif;
 }
 
+<<<<<<< HEAD
 
+=======
+/* ===== BACKGROUND (SAME AS LOGIN) ===== */
+>>>>>>> ad882af29aafff4adb9974575813ea7e6f8415c7
 body{
     min-height:100vh;
     display:flex;
@@ -25,6 +33,10 @@ body{
         url("assets/bg-stream.jpg") center/cover no-repeat fixed;
 }
 
+<<<<<<< HEAD
+=======
+/* ===== CARD ===== */
+>>>>>>> ad882af29aafff4adb9974575813ea7e6f8415c7
 .card{
     width:400px;
     padding:35px 30px;
@@ -36,13 +48,21 @@ body{
     animation:fadeUp .7s ease;
 }
 
+<<<<<<< HEAD
 
+=======
+/* ===== ANIMATION ===== */
+>>>>>>> ad882af29aafff4adb9974575813ea7e6f8415c7
 @keyframes fadeUp{
     from{opacity:0;transform:translateY(25px)}
     to{opacity:1;transform:translateY(0)}
 }
 
+<<<<<<< HEAD
 
+=======
+/* ===== TITLE ===== */
+>>>>>>> ad882af29aafff4adb9974575813ea7e6f8415c7
 .card h2{
     text-align:center;
     margin-bottom:25px;
@@ -50,6 +70,10 @@ body{
     letter-spacing:1px;
 }
 
+<<<<<<< HEAD
+=======
+/* ===== INPUTS & SELECT ===== */
+>>>>>>> ad882af29aafff4adb9974575813ea7e6f8415c7
 .card input,
 .card select{
     width:100%;
@@ -62,6 +86,10 @@ body{
     background:rgba(255,255,255,.9);
 }
 
+<<<<<<< HEAD
+=======
+/* ===== BUTTON ===== */
+>>>>>>> ad882af29aafff4adb9974575813ea7e6f8415c7
 .card button{
     width:100%;
     padding:14px;
@@ -80,13 +108,21 @@ body{
     box-shadow:0 10px 25px rgba(0,0,0,.4);
 }
 
+<<<<<<< HEAD
+=======
+/* ===== MESSAGE ===== */
+>>>>>>> ad882af29aafff4adb9974575813ea7e6f8415c7
 #msg{
     margin-top:14px;
     text-align:center;
     font-size:14px;
 }
 
+<<<<<<< HEAD
 
+=======
+/* ===== LINKS ===== */
+>>>>>>> ad882af29aafff4adb9974575813ea7e6f8415c7
 .card p{
     margin-top:22px;
     text-align:center;

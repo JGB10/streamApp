@@ -11,6 +11,11 @@
             background: #f1f3f8;
             color: #333;
         }
+<<<<<<< HEAD
+=======
+
+        /* ================= SIDEBAR ================= */
+>>>>>>> ad882af29aafff4adb9974575813ea7e6f8415c7
         .sidebar {
             width: 240px;
             height: 100vh;
@@ -43,7 +48,12 @@
             color: #ffffff;
             border-left: 4px solid #6c7bff;
         }
+<<<<<<< HEAD
     
+=======
+
+        /* ================= LOGOUT ================= */
+>>>>>>> ad882af29aafff4adb9974575813ea7e6f8415c7
         .logout {
             position: absolute;
             bottom: 25px;
@@ -66,11 +76,19 @@
             background: linear-gradient(135deg, #e53935, #c62828);
         }
 
+<<<<<<< HEAD
+=======
+        /* ================= MAIN ================= */
+>>>>>>> ad882af29aafff4adb9974575813ea7e6f8415c7
         .main {
             margin-left: 240px;
             padding: 30px;
         }
 
+<<<<<<< HEAD
+=======
+        /* ================= HEADER ================= */
+>>>>>>> ad882af29aafff4adb9974575813ea7e6f8415c7
         .header {
             background: #ffffff;
             padding: 20px 25px;
@@ -90,6 +108,10 @@
             color: #777;
         }
 
+<<<<<<< HEAD
+=======
+        /* ================= CARDS ================= */
+>>>>>>> ad882af29aafff4adb9974575813ea7e6f8415c7
         .cards {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
@@ -141,6 +163,10 @@
 </head>
 <body>
 
+<<<<<<< HEAD
+=======
+<!-- Sidebar -->
+>>>>>>> ad882af29aafff4adb9974575813ea7e6f8415c7
 <div class="sidebar">
     <h2>🎬 Stream Admin</h2>
 
@@ -153,6 +179,10 @@
 
 </div>
 
+<<<<<<< HEAD
+=======
+<!-- Main Content -->
+>>>>>>> ad882af29aafff4adb9974575813ea7e6f8415c7
 <div class="main">
 
     <div class="header">

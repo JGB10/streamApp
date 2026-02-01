@@ -3,15 +3,27 @@ session_start();
 error_reporting(E_ALL);
 ini_set('display_errors', 1);
 
+<<<<<<< HEAD
+=======
+/* ================= DATABASE ================= */
+>>>>>>> ad882af29aafff4adb9974575813ea7e6f8415c7
 $conn = new mysqli("localhost", "root", "", "stream_db");
 if ($conn->connect_error) {
     die("Database connection failed");
 }
 
+<<<<<<< HEAD
+=======
+/* ============ BASIC AUTH CHECK ============= */
+>>>>>>> ad882af29aafff4adb9974575813ea7e6f8415c7
 if (!isset($_SESSION['user'])) {
     die("Access denied");
 }
 
+<<<<<<< HEAD
+=======
+/* ================= DATE FILTER ================= */
+>>>>>>> ad882af29aafff4adb9974575813ea7e6f8415c7
 $from_date = $_GET['from'] ?? '';
 $to_date   = $_GET['to'] ?? '';
 
@@ -20,6 +32,10 @@ if ($from_date && $to_date) {
     $date_sql = " AND DATE(v.created_at) BETWEEN '$from_date' AND '$to_date' ";
 }
 
+<<<<<<< HEAD
+=======
+/* ================= PDF EXPORT ================= */
+>>>>>>> ad882af29aafff4adb9974575813ea7e6f8415c7
 if (isset($_GET['pdf'])) {
     require __DIR__ . '/../lib/fpdf/fpdf.php';
 
@@ -41,7 +57,11 @@ if (isset($_GET['pdf'])) {
         SELECT v.title, COALESCE(u.name,'Unknown') AS name, v.created_at, v.status,
                a1.name AS approved_by_name, a2.name AS denied_by_name
         FROM videos v
+<<<<<<< HEAD
         LEFT JOIN users u ON v.uploaded_by = u.id
+=======
+        LEFT JOIN users u ON v.user_id = u.id
+>>>>>>> ad882af29aafff4adb9974575813ea7e6f8415c7
         LEFT JOIN users a1 ON v.approved_by = a1.id
         LEFT JOIN users a2 ON v.denied_by = a2.id
         WHERE 1=1 $date_sql
@@ -67,12 +87,20 @@ if (isset($_GET['pdf'])) {
     exit;
 }
 
+<<<<<<< HEAD
+=======
+/* ================= COUNTS ================= */
+>>>>>>> ad882af29aafff4adb9974575813ea7e6f8415c7
 $total_users  = $conn->query("SELECT COUNT(*) total FROM users")->fetch_assoc()['total'];
 $total_videos = $conn->query("SELECT COUNT(*) total FROM videos")->fetch_assoc()['total'];
 $approved     = $conn->query("SELECT COUNT(*) total FROM videos WHERE status='approved'")->fetch_assoc()['total'];
 $pending      = $conn->query("SELECT COUNT(*) total FROM videos WHERE status='pending'")->fetch_assoc()['total'];
 $denied       = $conn->query("SELECT COUNT(*) total FROM videos WHERE status='denied'")->fetch_assoc()['total'];
 
+<<<<<<< HEAD
+=======
+/* ================= PAGINATION ================= */
+>>>>>>> ad882af29aafff4adb9974575813ea7e6f8415c7
 $limit = 10;
 $page  = max(1, (int)($_GET['page'] ?? 1));
 $offset = ($page - 1) * $limit;
@@ -84,7 +112,11 @@ $videos = $conn->query("
     SELECT v.title, COALESCE(u.name,'Unknown') AS name, v.created_at, v.status,
            a1.name AS approved_by_name, a2.name AS denied_by_name
     FROM videos v
+<<<<<<< HEAD
     LEFT JOIN users u ON v.uploaded_by = u.id
+=======
+    LEFT JOIN users u ON v.user_id = u.id
+>>>>>>> ad882af29aafff4adb9974575813ea7e6f8415c7
     LEFT JOIN users a1 ON v.approved_by = a1.id
     LEFT JOIN users a2 ON v.denied_by = a2.id
     WHERE 1=1 $date_sql
@@ -99,7 +131,11 @@ $videos = $conn->query("
 <title>System Report</title>
 
 <style>
+<<<<<<< HEAD
 
+=======
+/* Keep all your existing CSS unchanged */
+>>>>>>> ad882af29aafff4adb9974575813ea7e6f8415c7
 body{font-family:Arial;background:#f4f6fb;padding:20px}
 h1{margin-bottom:15px}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:15px;margin-bottom:25px}
@@ -140,17 +176,29 @@ td.num{text-align:center;font-weight:bold}
 <form method="get">
 <div class="control-row">
 
+<<<<<<< HEAD
+=======
+    <!-- FILTER -->
+>>>>>>> ad882af29aafff4adb9974575813ea7e6f8415c7
     <div class="control-left">
         From <input type="date" name="from" value="<?= $from_date ?>">
         To <input type="date" name="to" value="<?= $to_date ?>">
         <button class="btn btn-filter">Filter</button>
     </div>
 
+<<<<<<< HEAD
+=======
+    <!-- EXPORT -->
+>>>>>>> ad882af29aafff4adb9974575813ea7e6f8415c7
     <div class="control-center">
         <a class="btn btn-export" href="?pdf=1&from=<?= $from_date ?>&to=<?= $to_date ?>">Export PDF</a>
     </div>
 
+<<<<<<< HEAD
     
+=======
+    <!-- BACK -->
+>>>>>>> ad882af29aafff4adb9974575813ea7e6f8415c7
     <div class="control-right">
         <a href="dashboard.php" class="btn btn-back">⬅ Back</a>
     </div>

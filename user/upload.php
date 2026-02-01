@@ -2,6 +2,10 @@
 error_reporting(E_ALL);
 ini_set('display_errors', 1);
 
+<<<<<<< HEAD
+=======
+/* ================= DATABASE ================= */
+>>>>>>> ad882af29aafff4adb9974575813ea7e6f8415c7
 $conn = new mysqli("localhost", "root", "", "stream_db");
 if ($conn->connect_error) {
     die("Database connection failed");
@@ -9,6 +13,10 @@ if ($conn->connect_error) {
 
 $msg = "";
 
+<<<<<<< HEAD
+=======
+/* ================= HANDLE UPLOAD ================= */
+>>>>>>> ad882af29aafff4adb9974575813ea7e6f8415c7
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
     if (!isset($_FILES['video']) || $_FILES['video']['error'] !== UPLOAD_ERR_OK) {
@@ -20,6 +28,10 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
         $file = $_FILES["video"];
 
+<<<<<<< HEAD
+=======
+        /* ===== SIZE LIMIT ===== */
+>>>>>>> ad882af29aafff4adb9974575813ea7e6f8415c7
         if ($file['size'] > 500 * 1024 * 1024) {
             $msg = "❌ Video too large (max 500MB)";
         } else {
@@ -31,7 +43,11 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                 $msg = "❌ Invalid video format";
             } else {
 
+<<<<<<< HEAD
             
+=======
+                /* ===== UPLOAD PATH ===== */
+>>>>>>> ad882af29aafff4adb9974575813ea7e6f8415c7
                 $uploadDir = __DIR__ . "/uploads/videos/";
 
                 if (!is_dir($uploadDir)) {
@@ -47,7 +63,11 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
                 if (move_uploaded_file($file["tmp_name"], $fullPath)) {
 
+<<<<<<< HEAD
                 
+=======
+                    /* ===== SAVE RELATIVE PATH ===== */
+>>>>>>> ad882af29aafff4adb9974575813ea7e6f8415c7
                     $dbPath = "uploads/videos/" . $newName;
 
                     $stmt = $conn->prepare(
@@ -66,6 +86,10 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     }
 }
 
+<<<<<<< HEAD
+=======
+/* ================= FETCH VIDEOS ================= */
+>>>>>>> ad882af29aafff4adb9974575813ea7e6f8415c7
 $videos = $conn->query("SELECT * FROM videos ORDER BY id DESC");
 ?>
 <!DOCTYPE html>
@@ -133,6 +157,10 @@ h4{
 
 <div class="container">
 
+<<<<<<< HEAD
+=======
+<!-- UPLOAD FORM -->
+>>>>>>> ad882af29aafff4adb9974575813ea7e6f8415c7
 <div class="box">
 <h3>Upload Video</h3>
 
@@ -148,6 +176,10 @@ h4{
 </form>
 </div>
 
+<<<<<<< HEAD
+=======
+<!-- VIDEO LIST -->
+>>>>>>> ad882af29aafff4adb9974575813ea7e6f8415c7
 <div class="box">
 <h3>Uploaded Videos</h3>
 
@@ -158,6 +190,10 @@ h4{
 <h4><?= htmlspecialchars($row['title']) ?></h4>
 <p><?= htmlspecialchars($row['description']) ?></p>
 
+<<<<<<< HEAD
+=======
+<!-- ✅ PATH IS NOW EXPLICIT & CLEAR -->
+>>>>>>> ad882af29aafff4adb9974575813ea7e6f8415c7
 <video controls preload="metadata">
     <source src="/stream/<?= htmlspecialchars($row['file_url']) ?>" type="video/mp4">
     Your browser does not support video.

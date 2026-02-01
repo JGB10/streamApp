@@ -1,6 +1,10 @@
 <?php
 session_start();
 
+<<<<<<< HEAD
+=======
+/* ================= DATABASE ================= */
+>>>>>>> ad882af29aafff4adb9974575813ea7e6f8415c7
 $conn = new mysqli("localhost", "root", "", "stream_db");
 if ($conn->connect_error) {
     die("Database connection failed");
@@ -8,6 +12,10 @@ if ($conn->connect_error) {
 
 $msg = "";
 
+<<<<<<< HEAD
+=======
+/* ================= LOGIN ================= */
+>>>>>>> ad882af29aafff4adb9974575813ea7e6f8415c7
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
     $email    = trim($_POST["email"] ?? "");
@@ -49,7 +57,11 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <style>
+<<<<<<< HEAD
 
+=======
+/* ===== RESET ===== */
+>>>>>>> ad882af29aafff4adb9974575813ea7e6f8415c7
 *{
     margin:0;
     padding:0;
@@ -57,7 +69,11 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     font-family: "Segoe UI", Arial, sans-serif;
 }
 
+<<<<<<< HEAD
 
+=======
+/* ===== BACKGROUND IMAGE ===== */
+>>>>>>> ad882af29aafff4adb9974575813ea7e6f8415c7
 body{
     min-height:100vh;
     display:flex;
@@ -68,7 +84,11 @@ body{
         url("assets/bg-stream.jpg") center/cover no-repeat fixed;
 }
 
+<<<<<<< HEAD
 
+=======
+/* ===== LOGIN CARD ===== */
+>>>>>>> ad882af29aafff4adb9974575813ea7e6f8415c7
 .card{
     width:380px;
     padding:35px 30px;
@@ -80,12 +100,20 @@ body{
     animation:fadeUp .7s ease;
 }
 
+<<<<<<< HEAD
 
+=======
+/* ===== ANIMATION ===== */
+>>>>>>> ad882af29aafff4adb9974575813ea7e6f8415c7
 @keyframes fadeUp{
     from{opacity:0;transform:translateY(25px)}
     to{opacity:1;transform:translateY(0)}
 }
 
+<<<<<<< HEAD
+=======
+/* ===== TITLE ===== */
+>>>>>>> ad882af29aafff4adb9974575813ea7e6f8415c7
 .card h2{
     text-align:center;
     margin-bottom:25px;
@@ -93,7 +121,11 @@ body{
     letter-spacing:1px;
 }
 
+<<<<<<< HEAD
 
+=======
+/* ===== INPUTS ===== */
+>>>>>>> ad882af29aafff4adb9974575813ea7e6f8415c7
 .card input{
     width:100%;
     padding:14px;
@@ -105,7 +137,11 @@ body{
     background:rgba(255,255,255,.9);
 }
 
+<<<<<<< HEAD
 
+=======
+/* ===== BUTTON ===== */
+>>>>>>> ad882af29aafff4adb9974575813ea7e6f8415c7
 .card button{
     width:100%;
     padding:14px;
@@ -124,7 +160,11 @@ body{
     box-shadow:0 10px 25px rgba(0,0,0,.4);
 }
 
+<<<<<<< HEAD
 
+=======
+/* ===== MESSAGE ===== */
+>>>>>>> ad882af29aafff4adb9974575813ea7e6f8415c7
 .msg{
     margin-top:14px;
     text-align:center;
@@ -132,7 +172,11 @@ body{
     color:#ff5252;
 }
 
+<<<<<<< HEAD
 
+=======
+/* ===== LINKS ===== */
+>>>>>>> ad882af29aafff4adb9974575813ea7e6f8415c7
 .card p{
     margin-top:22px;
     text-align:center;

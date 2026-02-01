@@ -1,10 +1,18 @@
 <?php
 session_start();
 
+<<<<<<< HEAD
 $conn = new mysqli("localhost","root","","stream_db");
 if($conn->connect_error) die("DB Error");
 
 
+=======
+/* ===== DATABASE ===== */
+$conn = new mysqli("localhost","root","","stream_db");
+if($conn->connect_error) die("DB Error");
+
+/* ===== FETCH APPROVED VIDEOS ===== */
+>>>>>>> ad882af29aafff4adb9974575813ea7e6f8415c7
 $videos = $conn->query("
     SELECT v.*, u.name 
     FROM videos v
@@ -23,13 +31,21 @@ $videos = $conn->query("
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Segoe UI,Arial}
 
+<<<<<<< HEAD
 
+=======
+/* ===== BODY ===== */
+>>>>>>> ad882af29aafff4adb9974575813ea7e6f8415c7
 body{
     background:#0b0f1a;
     color:#fff;
 }
 
+<<<<<<< HEAD
 
+=======
+/* ===== HEADER ===== */
+>>>>>>> ad882af29aafff4adb9974575813ea7e6f8415c7
 header{
     position:fixed;
     top:0;
@@ -55,6 +71,10 @@ nav a{
 }
 nav a:hover{color:#4fc3f7}
 
+<<<<<<< HEAD
+=======
+/* ===== HERO ===== */
+>>>>>>> ad882af29aafff4adb9974575813ea7e6f8415c7
 .hero{
     height:85vh;
     background:
@@ -96,6 +116,10 @@ nav a:hover{color:#4fc3f7}
 .btn-primary:hover{background:#29b6f6}
 .btn-outline:hover{background:#4fc3f7;color:#000}
 
+<<<<<<< HEAD
+=======
+/* ===== CONTENT ===== */
+>>>>>>> ad882af29aafff4adb9974575813ea7e6f8415c7
 section{
     padding:90px 50px 50px;
 }
@@ -104,12 +128,20 @@ section h2{
     margin-bottom:25px;
 }
 
+<<<<<<< HEAD
+=======
+/* ===== GRID ===== */
+>>>>>>> ad882af29aafff4adb9974575813ea7e6f8415c7
 .grid{
     display:grid;
     grid-template-columns:repeat(auto-fill,minmax(260px,1fr));
     gap:25px;
 }
 
+<<<<<<< HEAD
+=======
+/* ===== VIDEO CARD ===== */
+>>>>>>> ad882af29aafff4adb9974575813ea7e6f8415c7
 .card{
     background:#020617;
     border-radius:16px;
@@ -149,6 +181,10 @@ section h2{
     color:#94a3b8;
 }
 
+<<<<<<< HEAD
+=======
+/* ===== FOOTER ===== */
+>>>>>>> ad882af29aafff4adb9974575813ea7e6f8415c7
 footer{
     margin-top:50px;
     padding:30px;
@@ -157,7 +193,11 @@ footer{
     color:#94a3b8;
 }
 
+<<<<<<< HEAD
 
+=======
+/* ===== PLAYER MODAL ===== */
+>>>>>>> ad882af29aafff4adb9974575813ea7e6f8415c7
 .modal{
     display:none;
     position:fixed;
@@ -183,6 +223,10 @@ video{
     margin-bottom:10px;
 }
 
+<<<<<<< HEAD
+=======
+/* ===== MOBILE ===== */
+>>>>>>> ad882af29aafff4adb9974575813ea7e6f8415c7
 @media(max-width:768px){
     header{padding:15px 25px}
     .hero{padding:0 30px}
@@ -201,7 +245,11 @@ video{
     </nav>
 </header>
 
+<<<<<<< HEAD
 
+=======
+<!-- HERO -->
+>>>>>>> ad882af29aafff4adb9974575813ea7e6f8415c7
 <div class="hero">
     <div class="hero-box">
         <h1>Stream Videos Without Limits</h1>
@@ -219,7 +267,11 @@ video{
 © <?= date("Y") ?> StreamFlow · Built for creators 🎥
 </footer>
 
+<<<<<<< HEAD
 
+=======
+<!-- PLAYER -->
+>>>>>>> ad882af29aafff4adb9974575813ea7e6f8415c7
 <div id="playerModal" class="modal">
 <div class="modal-box">
 <div class="close" onclick="closePlayer()">✖</div>

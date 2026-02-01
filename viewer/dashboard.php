@@ -1,7 +1,11 @@
 <?php
 session_start();
 
+<<<<<<< HEAD
 
+=======
+// 🔒 Protect page
+>>>>>>> ad882af29aafff4adb9974575813ea7e6f8415c7
 if (!isset($_SESSION["user"])) {
     header("Location: ../login.php");
     exit;
@@ -24,7 +28,11 @@ body{
     background:#f4f4f4;
 }
 
+<<<<<<< HEAD
 
+=======
+/* ===== HEADER ===== */
+>>>>>>> ad882af29aafff4adb9974575813ea7e6f8415c7
 header{
     display:flex;
     justify-content:space-between;
@@ -52,6 +60,10 @@ header{
 }
 .logout:hover{background:#d60000}
 
+<<<<<<< HEAD
+=======
+/* ===== GRID ===== */
+>>>>>>> ad882af29aafff4adb9974575813ea7e6f8415c7
 .container{padding:20px}
 .grid{
     display:grid;
@@ -59,7 +71,11 @@ header{
     gap:20px;
 }
 
+<<<<<<< HEAD
 
+=======
+/* ===== CARD ===== */
+>>>>>>> ad882af29aafff4adb9974575813ea7e6f8415c7
 .card{
     background:#fff;
     padding:10px;
@@ -88,7 +104,11 @@ header{
 .title{margin-top:8px;font-weight:bold}
 .desc{font-size:13px;color:#666}
 
+<<<<<<< HEAD
 
+=======
+/* ===== MODAL ===== */
+>>>>>>> ad882af29aafff4adb9974575813ea7e6f8415c7
 .modal{
     display:none;
     position:fixed;
@@ -124,7 +144,11 @@ video{
 
 <body>
 
+<<<<<<< HEAD
 
+=======
+<!-- ===== HEADER ===== -->
+>>>>>>> ad882af29aafff4adb9974575813ea7e6f8415c7
 <header>
     <div class="logo">▶ YouStream</div>
     <form method="POST" action="../index.php">
@@ -132,13 +156,21 @@ video{
     </form>
 </header>
 
+<<<<<<< HEAD
 
+=======
+<!-- ===== VIDEOS ===== -->
+>>>>>>> ad882af29aafff4adb9974575813ea7e6f8415c7
 <div class="container">
     <div id="videos" class="grid"></div>
     <p id="empty" style="display:none;">No videos available</p>
 </div>
 
+<<<<<<< HEAD
 
+=======
+<!-- ===== MODAL ===== -->
+>>>>>>> ad882af29aafff4adb9974575813ea7e6f8415c7
 <div id="modal" class="modal">
     <div class="modal-box">
         <span class="close" onclick="closeModal()">✖</span>
@@ -160,13 +192,21 @@ const playerSrc = document.getElementById("playerSrc");
 const mTitle    = document.getElementById("mTitle");
 const mDesc     = document.getElementById("mDesc");
 
+<<<<<<< HEAD
+=======
+/* ===== LOAD VIDEOS ===== */
+>>>>>>> ad882af29aafff4adb9974575813ea7e6f8415c7
 api("../api/videos.php").then(data => {
     if (!data || data.length === 0) {
         emptyMsg.style.display = "block";
         return;
     }
 
+<<<<<<< HEAD
     data.reverse().forEach(v => {
+=======
+    data.forEach(v => {
+>>>>>>> ad882af29aafff4adb9974575813ea7e6f8415c7
         videosDiv.innerHTML += `
             <div class="card" onclick="openModal(
                 '${esc(v.title)}',
@@ -181,6 +221,10 @@ api("../api/videos.php").then(data => {
     });
 });
 
+<<<<<<< HEAD
+=======
+/* ===== MODAL ===== */
+>>>>>>> ad882af29aafff4adb9974575813ea7e6f8415c7
 function openModal(title, url, desc){
     mTitle.innerText = title;
     mDesc.innerText  = desc;

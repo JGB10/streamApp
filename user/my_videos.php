@@ -1,6 +1,10 @@
 <?php
 session_start();
 
+<<<<<<< HEAD
+=======
+/* ================= DATABASE ================= */
+>>>>>>> ad882af29aafff4adb9974575813ea7e6f8415c7
 $conn = new mysqli("localhost", "root", "", "stream_db");
 if ($conn->connect_error) die("Database connection failed");
 
@@ -11,6 +15,10 @@ $user    = $_SESSION['user'];
 
 $msg = "";
 
+<<<<<<< HEAD
+=======
+/* ================= UPLOAD ================= */
+>>>>>>> ad882af29aafff4adb9974575813ea7e6f8415c7
 if (isset($_POST['upload_video'])) {
     $title = $_POST['title'];
     $desc  = $_POST['description'];
@@ -35,6 +43,10 @@ if (isset($_POST['upload_video'])) {
     }
 }
 
+<<<<<<< HEAD
+=======
+/* ================= PASSWORD CHANGE ================= */
+>>>>>>> ad882af29aafff4adb9974575813ea7e6f8415c7
 if (isset($_POST['change_password'])) {
     $current = $_POST['current_password'];
     $new     = $_POST['new_password'];
@@ -50,7 +62,11 @@ if (isset($_POST['change_password'])) {
     }
 }
 
+<<<<<<< HEAD
 
+=======
+/* ================= VIDEOS ================= */
+>>>>>>> ad882af29aafff4adb9974575813ea7e6f8415c7
 $videos = $conn->query("SELECT * FROM videos WHERE uploaded_by=$user_id ORDER BY created_at DESC");
 ?>
 
@@ -115,7 +131,11 @@ header{background:#1e88e5;color:#fff;padding:15px;font-size:20px}
 
 <div class="grid">
 <?php while($v=$videos->fetch_assoc()): ?>
+<<<<<<< HEAD
 <div class="card" onclick="playVideo('<?= $v['file_url'] ?>')"> 
+=======
+<div class="card" onclick="playVideo('<?= $v['file_url'] ?>')"> <!-- ✅ ADDED -->
+>>>>>>> ad882af29aafff4adb9974575813ea7e6f8415c7
     <div class="thumb"></div>
     <div class="info">
         <b><?= htmlspecialchars($v['title']) ?></b>
@@ -128,6 +148,10 @@ header{background:#1e88e5;color:#fff;padding:15px;font-size:20px}
 </main>
 </div>
 
+<<<<<<< HEAD
+=======
+<!-- ✅ VIDEO PLAYER MODAL (ADDED) -->
+>>>>>>> ad882af29aafff4adb9974575813ea7e6f8415c7
 <div id="playerModal" class="modal">
 <div class="modal-box">
 <span class="close" onclick="closeModal('playerModal')">✖</span>
@@ -184,7 +208,11 @@ function previewVideo(input) {
     preview.style.display = "block";
 }
 
+<<<<<<< HEAD
 function playVideo(src) {          
+=======
+function playVideo(src) {          // ✅ ADDED
+>>>>>>> ad882af29aafff4adb9974575813ea7e6f8415c7
     const player = document.getElementById("player");
     player.src = src;
     openModal("playerModal");

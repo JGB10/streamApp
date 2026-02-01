@@ -1,10 +1,15 @@
 <?php 
 session_start();
+<<<<<<< HEAD
 ini_set('display_errors', 1);
 ini_set('display_startup_errors', 1);
 error_reporting(E_ALL);
 
 
+=======
+
+/* ================= DATABASE ================= */
+>>>>>>> ad882af29aafff4adb9974575813ea7e6f8415c7
 $conn = new mysqli("localhost", "root", "", "stream_db");
 if ($conn->connect_error) die("Database connection failed");
 
@@ -15,6 +20,10 @@ $user    = $_SESSION['user'];
 
 $msg = "";
 
+<<<<<<< HEAD
+=======
+/* ================= UPLOAD ================= */
+>>>>>>> ad882af29aafff4adb9974575813ea7e6f8415c7
 if (isset($_POST['upload_video'])) {
     $title = $_POST['title'];
     $desc  = $_POST['description'];
@@ -23,6 +32,7 @@ if (isset($_POST['upload_video'])) {
     $ext = strtolower(pathinfo($file['name'], PATHINFO_EXTENSION));
     if (in_array($ext, ['mp4','webm','ogg'])) {
 
+<<<<<<< HEAD
         if (!is_dir(__DIR__ . "/../uploads/videos")) mkdir(__DIR__ . "/../uploads/videos",0777,true);
 
         $filename = uniqid() . ".$ext";
@@ -30,6 +40,12 @@ if (isset($_POST['upload_video'])) {
         $serverPath = __DIR__ . "/../uploads/videos/$filename"; 
 
         move_uploaded_file($file['tmp_name'], $serverPath);
+=======
+        if (!is_dir("uploads/videos")) mkdir("uploads/videos",0777,true);
+
+        $path = "/stream/uploads/videos/".uniqid().".$ext";
+        move_uploaded_file($file['tmp_name'], "C:/xampp/htdocs".$path);
+>>>>>>> ad882af29aafff4adb9974575813ea7e6f8415c7
 
         $stmt = $conn->prepare(
             "INSERT INTO videos (title,description,file_url,status,uploaded_by,created_at)
@@ -42,6 +58,10 @@ if (isset($_POST['upload_video'])) {
     }
 }
 
+<<<<<<< HEAD
+=======
+/* ================= PASSWORD ================= */
+>>>>>>> ad882af29aafff4adb9974575813ea7e6f8415c7
 if (isset($_POST['change_password'])) {
     $current = $_POST['current_password'];
     $new     = $_POST['new_password'];
@@ -57,7 +77,11 @@ if (isset($_POST['change_password'])) {
     }
 }
 
+<<<<<<< HEAD
 
+=======
+/* ================= PAGINATION ================= */
+>>>>>>> ad882af29aafff4adb9974575813ea7e6f8415c7
 $perPage = 10; 
 $page = isset($_GET['page']) && is_numeric($_GET['page']) ? (int)$_GET['page'] : 1;
 if ($page < 1) $page = 1;
@@ -70,6 +94,7 @@ $totalVideos = $conn->query(
 
 $totalPages = ceil($totalVideos / $perPage);
 
+<<<<<<< HEAD
 $videos = $conn->query(
     "SELECT 
         v.*,
@@ -93,6 +118,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['count_view'])) {
     }
     exit; 
 }
+=======
+/* ================= VIDEOS ================= */
+$videos = $conn->query(
+    "SELECT * FROM videos 
+     WHERE uploaded_by=$user_id 
+     ORDER BY created_at DESC 
+     LIMIT $perPage OFFSET $offset"
+);
+>>>>>>> ad882af29aafff4adb9974575813ea7e6f8415c7
 ?>
 <!DOCTYPE html>
 <html>
@@ -153,14 +187,21 @@ button{width:100%;margin-top:20px;padding:12px;background:#1e88e5;border:none;bo
 
 <div class="grid">
 <?php while($v=$videos->fetch_assoc()): ?>
+<<<<<<< HEAD
 <div class="card" data-id="<?= $v['id'] ?>" onclick="playVideo('<?= $v['file_url'] ?>', <?= $v['id'] ?>, <?= $v['uploaded_by'] ?>)">
+=======
+<div class="card" onclick="playVideo('<?= $v['file_url'] ?>')">
+>>>>>>> ad882af29aafff4adb9974575813ea7e6f8415c7
     <div class="thumb"></div>
     <div class="info">
         <b><?= htmlspecialchars($v['title']) ?></b>
         <div class="status <?= $v['status'] ?>"><?= ucfirst($v['status']) ?></div>
+<<<<<<< HEAD
         <div class="views" style="font-size:12px;color:#555;margin-top:4px">
             👁 <?= (int)$v['views'] ?> views
         </div>
+=======
+>>>>>>> ad882af29aafff4adb9974575813ea7e6f8415c7
     </div>
 </div>
 <?php endwhile; ?>
@@ -186,6 +227,10 @@ button{width:100%;margin-top:20px;padding:12px;background:#1e88e5;border:none;bo
 </div>
 <?php endif; ?>
 
+<<<<<<< HEAD
+=======
+<!-- Player Modal -->
+>>>>>>> ad882af29aafff4adb9974575813ea7e6f8415c7
 <div id="playerModal" class="modal">
 <div class="modal-box" style="max-width:90%; width:auto; justify-content:center; align-items:center;">
     <span class="close" onclick="closeModal('playerModal')">✖</span>
@@ -193,7 +238,11 @@ button{width:100%;margin-top:20px;padding:12px;background:#1e88e5;border:none;bo
 </div>
 </div>
 
+<<<<<<< HEAD
 
+=======
+<!-- Upload Modal -->
+>>>>>>> ad882af29aafff4adb9974575813ea7e6f8415c7
 <div id="uploadModal" class="modal">
 <div class="modal-box">
 <span class="close" onclick="closeModal('uploadModal')">✖</span>
@@ -207,7 +256,11 @@ button{width:100%;margin-top:20px;padding:12px;background:#1e88e5;border:none;bo
 </div>
 </div>
 
+<<<<<<< HEAD
 
+=======
+<!-- Profile Modal -->
+>>>>>>> ad882af29aafff4adb9974575813ea7e6f8415c7
 <div id="profileModal" class="modal">
 <div class="modal-box" style="align-items:flex-start;">
     <span class="close" onclick="closeModal('profileModal')">✖</span>
@@ -250,6 +303,7 @@ function previewVideo(input){
     p.style.display="block";
 }
 
+<<<<<<< HEAD
 function playVideo(src, videoId, uploadedBy){
     const player = document.getElementById("player");
     player.src = src.startsWith("/") ? src : "/" + src;
@@ -275,6 +329,13 @@ function playVideo(src, videoId, uploadedBy){
     }
 }
 
+=======
+function playVideo(src){
+    const p=document.getElementById("player");
+    p.src=src;
+    openModal("playerModal");
+}
+>>>>>>> ad882af29aafff4adb9974575813ea7e6f8415c7
 </script>
 
 </body>

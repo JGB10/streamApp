@@ -1,12 +1,21 @@
 <?php
 session_start();
 
+<<<<<<< HEAD
 
 if (isset($_GET['stream'])) {
 
     $file = "/opt/lampp/htdocs" . urldecode($_GET['stream']);
 
     if (!$file || strpos($file, realpath(__DIR__ . "/..")) !== 0 || !file_exists($file)) {
+=======
+/* ================= VIDEO STREAMING ================= */
+if (isset($_GET['stream'])) {
+
+    $file = "C:/xampp/htdocs" . urldecode($_GET['stream']);
+
+    if (strpos($file, '..') !== false || !file_exists($file)) {
+>>>>>>> ad882af29aafff4adb9974575813ea7e6f8415c7
         http_response_code(404);
         exit;
     }
@@ -40,11 +49,19 @@ if (isset($_GET['stream'])) {
     exit;
 }
 
+<<<<<<< HEAD
 
 
 $conn = new mysqli("localhost", "root", "", "stream_db");
 if ($conn->connect_error) die("Database failed");
 
+=======
+/* ================= DATABASE ================= */
+$conn = new mysqli("localhost", "root", "", "stream_db");
+if ($conn->connect_error) die("Database failed");
+
+/* ================= ADMIN CHECK ================= */
+>>>>>>> ad882af29aafff4adb9974575813ea7e6f8415c7
 if (!isset($_SESSION['user']['id']) || $_SESSION['user']['role'] !== 'admin') {
     die("Access denied");
 }
@@ -52,6 +69,10 @@ if (!isset($_SESSION['user']['id']) || $_SESSION['user']['role'] !== 'admin') {
 $admin_id = $_SESSION['user']['id'];
 $msg = "";
 
+<<<<<<< HEAD
+=======
+/* ================= ACTIONS ================= */
+>>>>>>> ad882af29aafff4adb9974575813ea7e6f8415c7
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (isset($_POST['approve'])) {
         $stmt = $conn->prepare("UPDATE videos SET status='approved', approved_by=?, denied_by=NULL WHERE id=?");
@@ -78,6 +99,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 
+<<<<<<< HEAD
+=======
+/* ================= FETCH VIDEOS ================= */
+>>>>>>> ad882af29aafff4adb9974575813ea7e6f8415c7
 $videos = $conn->query("
     SELECT 
         v.*, 
@@ -101,8 +126,15 @@ $videos = $conn->query("
 <style>
 body{margin:0;font-family:Arial;background:#f2f4f7}
 
+<<<<<<< HEAD
 header{background:#1e88e5;color:#fff;padding:16px 30px;font-size:18px;font-weight:bold}
 
+=======
+/* HEADER */
+header{background:#1e88e5;color:#fff;padding:16px 30px;font-size:18px;font-weight:bold}
+
+/* TOOLBAR */
+>>>>>>> ad882af29aafff4adb9974575813ea7e6f8415c7
 .toolbar{background:#fff;padding:12px 30px;display:flex;border-bottom:1px solid #ddd}
 .toolbar .left{flex:1}
 .toolbar .center{flex:1;text-align:center}
@@ -110,6 +142,10 @@ header{background:#1e88e5;color:#fff;padding:16px 30px;font-size:18px;font-weigh
 .toolbar input,.toolbar select{padding:7px 10px;border-radius:6px;border:1px solid #ccc}
 .toolbar a{background:red;color:#fff;text-decoration:none;padding:8px 14px;border-radius:6px;font-weight:bold}
 
+<<<<<<< HEAD
+=======
+/* TABLE */
+>>>>>>> ad882af29aafff4adb9974575813ea7e6f8415c7
 .container{padding:30px}
 table{width:100%;border-collapse:collapse;background:#fff}
 th,td{padding:12px;border-bottom:1px solid #ddd;vertical-align:middle}
@@ -117,27 +153,47 @@ th{background:#f5f7fa;text-align:left}
 th.center,td.center{text-align:center}
 td.actions{text-align:center;white-space:nowrap}
 
+<<<<<<< HEAD
+=======
+/* BADGES */
+>>>>>>> ad882af29aafff4adb9974575813ea7e6f8415c7
 .badge{padding:4px 10px;border-radius:4px;color:#fff;font-size:12px}
 .pending{background:orange}
 .approved{background:green}
 .denied{background:red}
 
+<<<<<<< HEAD
+=======
+/* BUTTONS */
+>>>>>>> ad882af29aafff4adb9974575813ea7e6f8415c7
 .actions button{border:none;padding:6px 10px;border-radius:4px;cursor:pointer;margin:0 2px}
 .view{background:#1e88e5;color:#fff}
 .approve{background:green;color:#fff}
 .deny{background:red;color:#fff}
 .delete{background:#333;color:#fff}
 
+<<<<<<< HEAD
 
+=======
+/* PAGINATION */
+>>>>>>> ad882af29aafff4adb9974575813ea7e6f8415c7
 .pagination{margin-top:20px;display:flex;justify-content:center;gap:6px}
 .pagination button{padding:8px 14px;border:none;border-radius:6px;background:#e0e0e0;font-weight:bold;cursor:pointer}
 .pagination button.active{background:#1e88e5;color:#fff}
 
+<<<<<<< HEAD
+=======
+/* VIDEO MODAL */
+>>>>>>> ad882af29aafff4adb9974575813ea7e6f8415c7
 .modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);justify-content:center;align-items:center}
 .modal.show{display:flex}
 .modal-box{background:#000;padding:10px;width:800px;max-width:90%;height:450px;border-radius:8px}
 video{width:100%;height:100%;object-fit:contain}
 
+<<<<<<< HEAD
+=======
+/* MESSAGE POPUP */
+>>>>>>> ad882af29aafff4adb9974575813ea7e6f8415c7
 .msg-modal{
     position:fixed;
     top:20px;
@@ -227,6 +283,10 @@ video{width:100%;height:100%;object-fit:contain}
 <div class="pagination" id="pagination"></div>
 </div>
 
+<<<<<<< HEAD
+=======
+<!-- VIDEO MODAL -->
+>>>>>>> ad882af29aafff4adb9974575813ea7e6f8415c7
 <div class="modal" id="modal" onclick="closeVideo()">
 <div class="modal-box" onclick="event.stopPropagation()">
 <video id="player" controls>
@@ -234,10 +294,19 @@ video{width:100%;height:100%;object-fit:contain}
 </video>
 </div>
 </div>
+<<<<<<< HEAD
 <div class="msg-modal" id="msgPopup"><?= htmlspecialchars($msg) ?></div>
 
 <script>
 
+=======
+
+<!-- MESSAGE POPUP -->
+<div class="msg-modal" id="msgPopup"><?= htmlspecialchars($msg) ?></div>
+
+<script>
+/* MESSAGE POPUP */
+>>>>>>> ad882af29aafff4adb9974575813ea7e6f8415c7
 const msg="<?= addslashes($msg) ?>";
 if(msg){
     const popup=document.getElementById("msgPopup");
@@ -245,7 +314,11 @@ if(msg){
     setTimeout(()=>popup.style.display="none",4000);
 }
 
+<<<<<<< HEAD
 
+=======
+/* VIDEO */
+>>>>>>> ad882af29aafff4adb9974575813ea7e6f8415c7
 const modal=document.getElementById('modal');
 const player=document.getElementById('player');
 const videoSource=document.getElementById('videoSource');
@@ -258,6 +331,10 @@ function closeVideo(){
     modal.classList.remove('show');
 }
 
+<<<<<<< HEAD
+=======
+/* SEARCH */
+>>>>>>> ad882af29aafff4adb9974575813ea7e6f8415c7
 const table=document.getElementById("videoTable");
 let rows=[...table.querySelectorAll("tbody tr")];
 document.getElementById("search").onkeyup=function(){
@@ -265,6 +342,10 @@ document.getElementById("search").onkeyup=function(){
     rows.forEach(r=>r.style.display=r.innerText.toLowerCase().includes(v)?"":"none");
 };
 
+<<<<<<< HEAD
+=======
+/* SORT */
+>>>>>>> ad882af29aafff4adb9974575813ea7e6f8415c7
 document.getElementById("sort").onchange=function(){
     const i={title:1,uploader:2,status:3}[this.value];
     if(!i) return;
@@ -272,6 +353,10 @@ document.getElementById("sort").onchange=function(){
     rows.forEach(r=>table.querySelector("tbody").appendChild(r));
 };
 
+<<<<<<< HEAD
+=======
+/* PAGINATION */
+>>>>>>> ad882af29aafff4adb9974575813ea7e6f8415c7
 const perPage=10;
 const pages=Math.ceil(rows.length/perPage);
 const pagination=document.getElementById("pagination");
