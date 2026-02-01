@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">StreamApp</string>
+    <string name="stream_title">Title</string>
+</resources>
